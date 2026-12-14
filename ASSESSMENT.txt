@@ -1,0 +1,39 @@
+ARABIA-STORE APK - RECOVERY / REBUILD ASSESSMENT
+================================================
+
+Source file: arabia-store.apk
+Size: 17,893,204 bytes
+SHA-256: 6aecc4d20d093f90030bdcb1d9cd4f09f1e9b21c69235a272fc7aad65386b5ea
+ZIP integrity: passed (all archive entries readable; no ZIP CRC errors)
+Archive entries: 323
+
+WHAT WAS PACKAGED
+- AndroidManifest.xml (binary AXML, not decoded)
+- resources.arsc and res/ resources
+- classes.dex and classes2.dex for offline analysis/decompilation
+- menu JSON/templates, fonts, audio assets
+- native .so libraries
+- guest.json metadata only
+
+NOT INCLUDED
+- Original APK was not modified.
+- Encrypted guest.payload game binaries were not copied into the recovery bundle.
+- APK signing records were not copied; changing an APK invalidates its original signature.
+
+GAME PAYLOAD METADATA
+- Poker package com.badambiz.poker, version 1.123.0; distribution encrypted; unprotected false.
+- Ludo package com.big.ludocafe, version 260.0; distribution encrypted; unprotected false.
+- Jawaker package com.boundless.jawaker, version 28.3.47; distribution encrypted; unprotected false.
+
+TECHNICAL FINDINGS
+- DEX strings include license components: com.arabia24.menu.License, com.arabia24.store.ui.LicenseDialog, NativeLicenseBridge, submitLicenseKey, pollLicenseStatus, refreshLicense.
+- Ad-related strings include Unity Ads, rewarded-ad and offerwall components; AdMob identifiers are referenced.
+- guest.bootstrap files contain opaque data, not readable game source.
+- Native libraries are present only for arm64-v8a; compatibility with other CPU architectures is not established.
+- Original signing keystore is unavailable; a rebuilt APK cannot retain the original signing identity.
+- Android minSdk/targetSdk remain unconfirmed.
+
+REBUILD CONCLUSION
+A separate rebuild with a new package/signing identity is required. Reuse only resources the owner is authorized to use. Protected game modules must be restored from legitimate source or reimplemented; this report does not provide a modified or unlocked APK.
+
+No modified APK was produced. This report is recovery/rebuild documentation only.
